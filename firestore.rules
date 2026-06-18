@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 소규모 교내 테스트용 규칙입니다.
+    // 로그인 인증이 없는 정적 사이트이므로 누구나 읽고 쓸 수 있습니다.
+    // 공개 링크를 널리 배포하거나 중요한 정보를 저장하지 마세요.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
